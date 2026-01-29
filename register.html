@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Sunway Medical Centre Penang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0, 102, 166, 0.7), rgba(0, 102, 166, 0.7)), 
+                        url('https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-circle {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 15px 40px rgba(0, 102, 166, 0.4);
+            border: 5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-inner {
+            background: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0066a6;
+            box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-text-main {
+            font-size: 28px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .logo-text-sub {
+            font-size: 13px;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .hospital-name {
+            color: white;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hospital-location {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .register-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px 35px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h2 {
+            color: #0066a6;
+            font-size: 30px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .register-header p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #0066a6;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0066a6;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px 16px 55px;
+            border: 2px solid #e0f0ff;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #f8fbff;
+            color: #333;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0066a6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0, 102, 166, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        .password-strength {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            margin-top: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-0 { width: 0%; background: #e74c3c; }
+        .strength-25 { width: 25%; background: #e74c3c; }
+        .strength-50 { width: 50%; background: #f39c12; }
+        .strength-75 { width: 75%; background: #f1c40f; }
+        .strength-100 { width: 100%; background: #27ae60; }
+
+        .requirements {
+            margin-top: 10px;
+            padding: 12px;
+            background: #f8fbff;
+            border-radius: 10px;
+            border-left: 4px solid #00a8e8;
+        }
+
+        .requirements p {
+            color: #0066a6;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .requirement i {
+            margin-right: 8px;
+            font-size: 12px;
+            width: 16px;
+            text-align: center;
+        }
+
+        .requirement.valid {
+            color: #27ae60;
+        }
+
+        .requirement.valid i {
+            color: #27ae60;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 8px 25px rgba(0, 102, 166, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #005691 0%, #0095d4 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 102, 166, 0.4);
+        }
+
+        .register-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .register-btn:disabled {
+            background: #95a5a6;
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .register-btn i {
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .register-btn:hover:not(:disabled) i {
+            transform: translateX(5px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 35px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e0f0ff, transparent);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 18px;
+            color: #888;
+            font-size: 14px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .login-link p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .login-btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: transparent;
+            color: #0066a6;
+            border: 2px solid #0066a6;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .login-btn:hover {
+            background: #0066a6;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 102, 166, 0.3);
+        }
+
+        .login-btn i {
+            margin-right: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            padding: 12px 15px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+            animation: shake 0.5s ease;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            padding: 12px 15px;
+            background: rgba(39, 174, 96, 0.1);
+            border-radius: 10px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .register-box {
+                padding: 30px 25px;
+            }
+            
+            .logo-circle {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .logo-inner {
+                width: 85px;
+                height: 85px;
+            }
+            
+            .logo-text-main {
+                font-size: 24px;
+            }
+            
+            .hospital-name {
+                font-size: 22px;
+            }
+            
+            .register-header h2 {
+                font-size: 26px;
+            }
+            
+            .form-control {
+                padding: 14px 18px 14px 50px;
+                font-size: 15px;
+            }
+            
+            .register-btn {
+                padding: 16px;
+                font-size: 16px;
+            }
+        }
+
+        /* Floating animation */
+        .logo-circle {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo-circle">
+                <div class="logo-inner">
+                    <div class="logo-text-main">SMC</div>
+                    <div class="logo-text-sub">PENANG</div>
+                </div>
+            </div>
+            <h1 class="hospital-name">Sunway Medical Centre</h1>
+            <div class="hospital-location">Penang</div>
+        </div>
+
+        <div class="register-box">
+            <div class="register-header">
+                <h2><i class="fas fa-user-plus"></i> Admin Registration</h2>
+                <p>Create a new administrator account for secure system access</p>
+            </div>
+
+            <div class="form-group">
+                <label for="email"><i class="far fa-envelope"></i> Admin Email Address</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user-md"></i>
+                    <input type="email" id="email" class="form-control" placeholder="admin@smcp.com" required>
+                </div>
+                <small style="color: #666; font-size: 13px; margin-top: 5px; display: block;">Use an official hospital email address</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" class="form-control" placeholder="Create a secure password" required minlength="6">
+                </div>
+                
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                
+                <div class="requirements">
+                    <p>Password Requirements:</p>
+                    <div class="requirement" id="req-length">
+                        <i class="far fa-circle"></i> At least 6 characters
+                    </div>
+                    <div class="requirement" id="req-uppercase">
+                        <i class="far fa-circle"></i> One uppercase letter
+                    </div>
+                    <div class="requirement" id="req-lowercase">
+                        <i class="far fa-circle"></i> One lowercase letter
+                    </div>
+                    <div class="requirement" id="req-number">
+                        <i class="far fa-circle"></i> One number
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword"><i class="fas fa-key"></i> Confirm Password</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required minlength="6">
+                </div>
+                <div id="passwordMatch" style="font-size: 13px; margin-top: 8px;"></div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <button class="register-btn" onclick="registerUser()" id="registerButton">
+                <span id="registerText">
+                    <i class="fas fa-user-plus"></i> Create Admin Account
+                </span>
+            </button>
+
+            <div class="divider">
+                <span>Already have an account?</span>
+            </div>
+
+            <div class="login-link">
+                <p>Return to login page</p>
+                <a href="login.html" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Back to Login
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Sunway Medical Centre Penang. All rights reserved.</p>
+            <p>For authorized personnel only. Unauthorized access is prohibited.</p>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import Firebase functions
+        import {
+            auth,
+            createUserWithEmailAndPassword
+        } from "./firebase.js";
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('strengthBar');
+            const requirements = {
+                length: document.getElementById('req-length'),
+                uppercase: document.getElementById('req-uppercase'),
+                lowercase: document.getElementById('req-lowercase'),
+                number: document.getElementById('req-number')
+            };
+            
+            let strength = 0;
+            let validCount = 0;
+            
+            // Check length
+            if (password.length >= 6) {
+                strength += 25;
+                validCount++;
+                requirements.length.classList.add('valid');
+                requirements.length.innerHTML = '<i class="fas fa-check-circle"></i> At least 6 characters';
+            } else {
+                requirements.length.classList.remove('valid');
+                requirements.length.innerHTML = '<i class="far fa-circle"></i> At least 6 characters';
+            }
+            
+            // Check uppercase
+            if (/[A-Z]/.test(password)) {
+                strength += 25;
+                validCount++;
+                requirements.uppercase.classList.add('valid');
+                requirements.uppercase.innerHTML = '<i class="fas fa-check-circle"></i> One uppercase letter';
+            } else {
+                requirements.uppercase.classList.remove('valid');
+                requirements.uppercase.innerHTML = '<i class="far fa-circle"></i> One uppercase letter';
+            }
+            
+            // Check lowercase
+            if (/[a-z]/.test(password)) {
+                strength += 25;
+                validCount++;
+                requirements.lowercase.classList.add('valid');
+                requirements.lowercase.innerHTML = '<i class="fas fa-check-circle"></i> One lowercase letter';
+            } else {
+                requirements.lowercase.classList.remove('valid');
+                requirements.lowercase.innerHTML = '<i class="far fa-circle"></i> One lowercase letter';
+            }
+            
+            // Check number
+            if (/[0-9]/.test(password)) {
+                strength += 25;
+                validCount++;
+                requirements.number.classList.add('valid');
+                requirements.number.innerHTML = '<i class="fas fa-check-circle"></i> One number';
+            } else {
+                requirements.number.classList.remove('valid');
+                requirements.number.innerHTML = '<i class="far fa-circle"></i> One number';
+            }
+            
+            // Update strength bar
+            strengthBar.className = 'strength-bar';
+            if (validCount === 0) {
+                strengthBar.classList.add('strength-0');
+            } else if (validCount === 1) {
+                strengthBar.classList.add('strength-25');
+            } else if (validCount === 2) {
+                strengthBar.classList.add('strength-50');
+            } else if (validCount === 3) {
+                strengthBar.classList.add('strength-75');
+            } else if (validCount === 4) {
+                strengthBar.classList.add('strength-100');
+            }
+            
+            return validCount === 4; // All requirements met
+        }
+        
+        // Check password match
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const matchDiv = document.getElementById('passwordMatch');
+            
+            if (!confirmPassword) {
+                matchDiv.innerHTML = '';
+                return false;
+            }
+            
+            if (password === confirmPassword) {
+                matchDiv.innerHTML = '<i class="fas fa-check-circle" style="color: #27ae60;"></i> Passwords match';
+                return true;
+            } else {
+                matchDiv.innerHTML = '<i class="fas fa-times-circle" style="color: #e74c3c;"></i> Passwords do not match';
+                return false;
+            }
+        }
+        
+        // Validate form before submission
+        function validateForm() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const isStrongPassword = checkPasswordStrength(password);
+            const passwordsMatch = checkPasswordMatch();
+            
+            const registerButton = document.getElementById('registerButton');
+            
+            if (email && password && confirmPassword && isStrongPassword && passwordsMatch) {
+                registerButton.disabled = false;
+                return true;
+            } else {
+                registerButton.disabled = true;
+                return false;
+            }
+        }
+        
+        // Event listeners for real-time validation
+        document.getElementById('password').addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+            checkPasswordMatch();
+            validateForm();
+        });
+        
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            checkPasswordMatch();
+            validateForm();
+        });
+        
+        document.getElementById('email').addEventListener('input', validateForm);
+        
+        // Make registerUser available globally
+        window.registerUser = async function () {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const errorMessage = document.getElementById("errorMessage");
+            const successMessage = document.getElementById("successMessage");
+            const registerButton = document.getElementById("registerButton");
+            const registerText = document.getElementById("registerText");
+            
+            // Reset messages
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+            successMessage.style.display = 'none';
+            
+            // Final validation
+            if (!validateForm()) {
+                errorMessage.textContent = 'Please fix all validation errors above';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            try {
+                // Show loading state
+                registerText.innerHTML = '<span class="loading-spinner"></span> Creating Account...';
+                registerButton.disabled = true;
+                
+                // Create user in Firebase Authentication
+                await createUserWithEmailAndPassword(auth, email, password);
+                
+                // Success
+                successMessage.textContent = 'Admin account created successfully! You will be redirected to login page...';
+                successMessage.style.display = 'block';
+                
+                registerText.innerHTML = '<i class="fas fa-check-circle"></i> Account Created!';
+                
+                // Redirect after 2 seconds
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 2000);
+                
+            } catch (error) {
+                // Handle specific Firebase errors
+                let message = error.message;
+                
+                if (error.code === 'auth/email-already-in-use') {
+                    message = 'This email is already registered. Please use a different email or login.';
+                } else if (error.code === 'auth/invalid-email') {
+                    message = 'Invalid email address format';
+                } else if (error.code === 'auth/weak-password') {
+                    message = 'Password is too weak. Please use a stronger password';
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    message = 'Registration is currently disabled. Please contact system administrator';
+                }
+                
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                
+                // Reset button
+                registerText.innerHTML = '<i class="fas fa-user-plus"></i> Create Admin Account';
+                registerButton.disabled = false;
+            }
+        };
+
+        // Add Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (validateForm()) {
+                    window.registerUser();
+                }
+            }
+        });
+
+        // Initialize validation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            validateForm();
+        });
+    </script>
+</body>
+</html>

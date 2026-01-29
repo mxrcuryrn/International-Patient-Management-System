@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Clinic Hours - Sunway Medical Centre</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Reuse sidebar styles from dashboard */
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 0;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-container {
+            text-align: center;
+            padding: 0 25px 30px;
+            border-bottom: 2px solid #e0f0ff;
+            margin-bottom: 30px;
+        }
+
+        .logo-circle {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-inner {
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0066a6;
+        }
+
+        .logo-text-main {
+            font-size: 24px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .hospital-name {
+            color: #0066a6;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .hospital-location {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 0 25px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            margin: 10px 0;
+            color: #555;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .nav-item i {
+            width: 30px;
+            font-size: 18px;
+            margin-right: 15px;
+            color: #0066a6;
+        }
+
+        .nav-item:hover {
+            background: #e0f0ff;
+            color: #0066a6;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 102, 166, 0.3);
+        }
+
+        .nav-item.active i {
+            color: white;
+        }
+
+        .user-section {
+            padding: 25px;
+            border-top: 2px solid #e0f0ff;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .user-details h4 {
+            color: #0066a6;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .user-details p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .add-btn {
+            padding: 16px 30px;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.4);
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .hours-table th {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .hours-table td {
+            padding: 18px;
+            border-bottom: 2px solid #e0f0ff;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .hours-table tr:hover {
+            background: #f8fbff;
+        }
+
+        .day-cell {
+            font-weight: 600;
+            color: #0066a6;
+            width: 150px;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-open {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+            border: 2px solid rgba(39, 174, 96, 0.3);
+        }
+
+        .status-closed {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn {
+            background: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .edit-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .delete-btn {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .delete-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 40px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            color: #0066a6;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #666;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: #e74c3c;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #0066a6;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0f0ff;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #f8fbff;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0066a6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0, 102, 166, 0.15);
+        }
+
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            accent-color: #0066a6;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .cancel-btn, .save-btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cancel-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 102, 166, 0.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 102, 166, 0.4);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px 0;
+            }
+            
+            .nav-item {
+                flex-shrink: 0;
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .hours-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .time-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar (same as dashboard) -->
+        <div class="sidebar">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <div class="logo-inner">
+                        <div class="logo-text-main">SMC</div>
+                        <div class="logo-text-sub">PENANG</div>
+                    </div>
+                </div>
+                <div class="hospital-name">Sunway Medical Centre</div>
+                <div class="hospital-location">Penang</div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="packages.html" class="nav-item">
+                    <i class="fas fa-box-open"></i> Manage Packages
+                </a>
+                <a href="clinic-hours.html" class="nav-item active">
+                    <i class="fas fa-clock"></i> Clinic Hours
+                </a>
+                <a href="faqs.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i> FAQs
+                </a>
+                <a href="admins.html" class="nav-item">
+                    <i class="fas fa-users-cog"></i> Admin Users
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user-cog"></i> My Profile
+                </a>
+            </div>
+            
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-avatar" id="userInitial">A</div>
+                    <div class="user-details">
+                        <h4 id="userEmail">admin@smcp.com</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div>
+                    <h1><i class="fas fa-clock"></i> Manage Clinic Hours</h1>
+                    <p>Set operating hours for clinics and departments</p>
+                </div>
+                <button class="add-btn" onclick="openModal()">
+                    <i class="fas fa-plus"></i> Add Clinic Hours
+                </button>
+            </div>
+            
+            <div class="content-card">
+                <div id="hoursContainer">
+                    <div class="loading">Loading clinic hours...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="hoursModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Clinic Hours</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            
+            <form id="hoursForm">
+                <div class="form-group">
+                    <label for="clinicName">Clinic/Department Name</label>
+                    <input type="text" id="clinicName" class="form-control" placeholder="e.g., Cardiology Clinic, Emergency Department" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Days of Operation</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="days" value="Monday"> Mon</label>
+                        <label><input type="checkbox" name="days" value="Tuesday"> Tue</label>
+                        <label><input type="checkbox" name="days" value="Wednesday"> Wed</label>
+                        <label><input type="checkbox" name="days" value="Thursday"> Thu</label>
+                        <label><input type="checkbox" name="days" value="Friday"> Fri</label>
+                        <label><input type="checkbox" name="days" value="Saturday"> Sat</label>
+                        <label><input type="checkbox" name="days" value="Sunday"> Sun</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Operating Hours</label>
+                    <div class="time-inputs">
+                        <div>
+                            <label for="openTime">Open Time</label>
+                            <input type="time" id="openTime" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="closeTime">Close Time</label>
+                            <input type="time" id="closeTime" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Additional Notes (Optional)</label>
+                    <textarea id="notes" class="form-control" rows="3" placeholder="e.g., Closed on public holidays, 24/7 emergency service"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="isActive">Status</label>
+                    <select id="isActive" class="form-control">
+                        <option value="true">Active (Currently Operating)</option>
+                        <option value="false">Inactive (Temporarily Closed)</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="button" class="save-btn" onclick="saveHours()">
+                        <i class="fas fa-save"></i> Save Hours
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, onAuthStateChanged, db, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, orderBy } from "./firebase.js";
+        
+        // Authentication check
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+            } else {
+                document.getElementById('userInitial').textContent = user.email.charAt(0).toUpperCase();
+                document.getElementById('userEmail').textContent = user.email;
+                loadClinicHours();
+            }
+        });
+        
+        let editId = null;
+        const modal = document.getElementById('hoursModal');
+        const container = document.getElementById('hoursContainer');
+        
+        // Load clinic hours
+        function loadClinicHours() {
+            container.innerHTML = '<div class="loading">Loading clinic hours...</div>';
+            
+            const unsubscribe = onSnapshot(
+                collection(db, "clinic_hours"),
+                (snapshot) => {
+                    if (snapshot.empty) {
+                        container.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-clock"></i>
+                                <h3>No Clinic Hours Added</h3>
+                                <p>Add clinic operating hours to get started</p>
+                                <button class="add-btn" onclick="openModal()">
+                                    <i class="fas fa-plus"></i> Add First Schedule
+                                </button>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    let tableHTML = `
+                        <table class="hours-table">
+                            <thead>
+                                <tr>
+                                    <th>Clinic/Department</th>
+                                    <th>Days</th>
+                                    <th>Hours</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        const statusClass = data.isActive ? 'status-open' : 'status-closed';
+                        const statusText = data.isActive ? 'Open' : 'Closed';
+                        
+                        tableHTML += `
+                            <tr>
+                                <td class="day-cell">${data.clinicName}</td>
+                                <td>${data.days.join(', ')}</td>
+                                <td>${data.openTime} - ${data.closeTime}</td>
+                                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="edit-btn" onclick="editHours('${doc.id}')">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        <button class="delete-btn" onclick="deleteHours('${doc.id}')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tableHTML += `
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    container.innerHTML = tableHTML;
+                },
+                (error) => {
+                    console.error("Error loading clinic hours:", error);
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Error Loading Data</h3>
+                            <p>${error.message}</p>
+                        </div>
+                    `;
+                }
+            );
+        }
+        
+        // Open modal for adding/editing
+        window.openModal = function() {
+            editId = null;
+            document.getElementById('modalTitle').textContent = 'Add Clinic Hours';
+            document.getElementById('hoursForm').reset();
+            modal.style.display = 'flex';
+        };
+        
+        window.closeModal = function() {
+            modal.style.display = 'none';
+            editId = null;
+        };
+        
+        // Edit clinic hours
+        window.editHours = async function(id) {
+            editId = id;
+            
+            try {
+                const docRef = doc(db, "clinic_hours", id);
+                const docSnap = await getDoc(docRef);
+                
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    document.getElementById('modalTitle').textContent = 'Edit Clinic Hours';
+                    document.getElementById('clinicName').value = data.clinicName;
+                    document.getElementById('openTime').value = data.openTime;
+                    document.getElementById('closeTime').value = data.closeTime;
+                    document.getElementById('notes').value = data.notes || '';
+                    document.getElementById('isActive').value = data.isActive.toString();
+                    
+                    // Reset checkboxes
+                    document.querySelectorAll('input[name="days"]').forEach(checkbox => {
+                        checkbox.checked = data.days.includes(checkbox.value);
+                    });
+                    
+                    modal.style.display = 'flex';
+                }
+            } catch (error) {
+                console.error("Error loading hours for edit:", error);
+                alert("Error loading data: " + error.message);
+            }
+        };
+        
+        // Save clinic hours
+        window.saveHours = async function() {
+            const clinicName = document.getElementById('clinicName').value;
+            const openTime = document.getElementById('openTime').value;
+            const closeTime = document.getElementById('closeTime').value;
+            const notes = document.getElementById('notes').value;
+            const isActive = document.getElementById('isActive').value === 'true';
+            
+            // Get selected days
+            const selectedDays = [];
+            document.querySelectorAll('input[name="days"]:checked').forEach(checkbox => {
+                selectedDays.push(checkbox.value);
+            });
+            
+            if (!clinicName || !openTime || !closeTime || selectedDays.length === 0) {
+                alert("Please fill in all required fields and select at least one day");
+                return;
+            }
+            
+            const hoursData = {
+                clinicName,
+                days: selectedDays,
+                openTime,
+                closeTime,
+                notes,
+                isActive,
+                updatedAt: new Date().toISOString()
+            };
+            
+            try {
+                if (editId) {
+                    // Update existing
+                    await updateDoc(doc(db, "clinic_hours", editId), hoursData);
+                } else {
+                    // Add new
+                    hoursData.createdAt = new Date().toISOString();
+                    await addDoc(collection(db, "clinic_hours"), hoursData);
+                }
+                
+                closeModal();
+            } catch (error) {
+                console.error("Error saving clinic hours:", error);
+                alert("Error saving: " + error.message);
+            }
+        };
+        
+        // Delete clinic hours
+        window.deleteHours = async function(id) {
+            if (confirm("Are you sure you want to delete these clinic hours? This action cannot be undone.")) {
+                try {
+                    await deleteDoc(doc(db, "clinic_hours", id));
+                } catch (error) {
+                    console.error("Error deleting clinic hours:", error);
+                    alert("Error deleting: " + error.message);
+                }
+            }
+        };
+        
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Logout function
+        window.logout = async function() {
+            try {
+                await import("./firebase.js").then(module => {
+                    module.signOut(module.auth).then(() => {
+                        window.location.href = "login.html";
+                    });
+                });
+            } catch (error) {
+                alert("Error logging out: " + error.message);
+            }
+        };
+    </script>
+</body>
+</html>

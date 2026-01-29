@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Sunway Medical Centre</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 0;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-container {
+            text-align: center;
+            padding: 0 25px 30px;
+            border-bottom: 2px solid #e0f0ff;
+            margin-bottom: 30px;
+        }
+
+        .logo-circle {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-inner {
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0066a6;
+        }
+
+        .logo-text-main {
+            font-size: 24px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .hospital-name {
+            color: #0066a6;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .hospital-location {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 0 25px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            margin: 10px 0;
+            color: #555;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .nav-item i {
+            width: 30px;
+            font-size: 18px;
+            margin-right: 15px;
+            color: #0066a6;
+        }
+
+        .nav-item:hover {
+            background: #e0f0ff;
+            color: #0066a6;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 102, 166, 0.3);
+        }
+
+        .nav-item.active i {
+            color: white;
+        }
+
+        .user-section {
+            padding: 25px;
+            border-top: 2px solid #e0f0ff;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .user-details h4 {
+            color: #0066a6;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .user-details p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Profile Card - LEFT SIDE */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0 auto 30px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 102, 166, 0.3);
+        }
+
+        .profile-name {
+            color: #0066a6;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .profile-role {
+            display: inline-block;
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .profile-info {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0f0ff;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 40px;
+            color: #0066a6;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Member Since Box */
+        .member-since-box {
+            width: 100%;
+            background: linear-gradient(135deg, #f8fbff 0%, #e0f0ff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid rgba(0, 102, 166, 0.1);
+        }
+
+        .member-since-icon {
+            font-size: 32px;
+            color: #0066a6;
+            margin-bottom: 15px;
+        }
+
+        .member-since-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .member-since-date {
+            color: #0066a6;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .member-since-days {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* Edit Form - RIGHT SIDE */
+        .edit-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #0066a6;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .edit-toggle {
+            background: none;
+            border: 2px solid #0066a6;
+            color: #0066a6;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-toggle:hover {
+            background: #0066a6;
+            color: white;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #0066a6;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0f0ff;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #f8fbff;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0066a6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0, 102, 166, 0.15);
+        }
+
+        .form-control:disabled {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e0f0ff;
+        }
+
+        .cancel-btn, .save-btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cancel-btn {
+            background: #f0f0f0;
+            color: #666;
+            display: none;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #0066a6 0%, #00a8e8 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 102, 166, 0.3);
+            display: none;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 102, 166, 0.4);
+        }
+
+        .editing .cancel-btn,
+        .editing .save-btn {
+            display: flex;
+        }
+
+        /* Password Change Section */
+        .password-section {
+            background: #f8fbff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 2px solid #e0f0ff;
+        }
+
+        .password-section h3 {
+            color: #0066a6;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .change-password-btn {
+            background: none;
+            border: 2px solid #27ae60;
+            color: #27ae60;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .change-password-btn:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        /* Success/Error Messages */
+        .success-message {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 5px solid #27ae60;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .error-message {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 5px solid #e74c3c;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px 0;
+            }
+            
+            .nav-item {
+                flex-shrink: 0;
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 36px;
+            }
+            
+            .profile-name {
+                font-size: 24px;
+            }
+            
+            .profile-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <div class="logo-inner">
+                        <div class="logo-text-main">SMC</div>
+                        <div class="logo-text-sub">PENANG</div>
+                    </div>
+                </div>
+                <div class="hospital-name">Sunway Medical Centre</div>
+                <div class="hospital-location">Penang</div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="packages.html" class="nav-item">
+                    <i class="fas fa-box-open"></i> Manage Packages
+                </a>
+                <a href="clinic-hours.html" class="nav-item">
+                    <i class="fas fa-clock"></i> Clinic Hours
+                </a>
+                <a href="faqs.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i> FAQs
+                </a>
+                <a href="admins.html" class="nav-item">
+                    <i class="fas fa-users-cog"></i> Admin Users
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fas fa-user-cog"></i> My Profile
+                </a>
+            </div>
+            
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-avatar" id="sidebarAvatar">A</div>
+                    <div class="user-details">
+                        <h4 id="sidebarEmail">admin@smcp.com</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1><i class="fas fa-user-cog"></i> My Profile</h1>
+                <p>Manage your personal information and account settings</p>
+            </div>
+            
+            <div id="profileContent">
+                <div class="loading">Loading profile information...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { 
+            auth, 
+            onAuthStateChanged, 
+            db, 
+            doc, 
+            getDoc, 
+            updateDoc,
+            collection,
+            query,
+            where,
+            getDocs
+        } from "./firebase.js";
+        
+        // Authentication check
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+            } else {
+                // Update sidebar
+                document.getElementById('sidebarAvatar').textContent = user.email.charAt(0).toUpperCase();
+                document.getElementById('sidebarEmail').textContent = user.email;
+                
+                // Load profile data
+                await loadProfileData(user);
+            }
+        });
+        
+        let isEditing = false;
+        let currentUser = null;
+        
+        // Load profile data
+        async function loadProfileData(user) {
+            currentUser = user;
+            
+            try {
+                // Get admin data from Firestore
+                let adminData = null;
+                
+                const adminsRef = collection(db, "admins");
+                const q = query(adminsRef, where("email", "==", user.email));
+                const querySnapshot = await getDocs(q);
+                
+                if (!querySnapshot.empty) {
+                    querySnapshot.forEach((docItem) => {
+                        adminData = docItem.data();
+                        adminData.id = docItem.id;
+                    });
+                }
+                
+                // Render profile
+                renderProfile(user, adminData);
+                
+            } catch (error) {
+                console.error("Error loading profile:", error);
+                showError("Error loading profile data: " + error.message);
+            }
+        }
+        
+        // Calculate days since member joined
+        function getDaysSince(creationDate) {
+            const created = new Date(creationDate);
+            const now = new Date();
+            const diffTime = Math.abs(now - created);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+        
+        // Render profile
+        function renderProfile(user, adminData) {
+            const initials = user.email.charAt(0).toUpperCase();
+            const displayName = adminData?.name || user.email.split('@')[0];
+            const role = adminData?.role || 'Administrator';
+            const department = adminData?.department || 'Not specified';
+            const phone = adminData?.phone || 'Not provided';
+            
+            // Calculate member since
+            let memberSinceDate = 'Today';
+            let memberSinceDays = 'Just joined';
+            
+            if (user.metadata && user.metadata.creationTime) {
+                const createdDate = new Date(user.metadata.creationTime);
+                memberSinceDate = createdDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                const daysSince = getDaysSince(user.metadata.creationTime);
+                memberSinceDays = daysSince === 1 ? '1 day ago' : `${daysSince} days ago`;
+            }
+            
+            const profileHTML = `
+                <div class="profile-container">
+                    <!-- LEFT: Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="profileAvatar">${initials}</div>
+                        <h2 class="profile-name" id="profileName">${displayName}</h2>
+                        <div class="profile-role">${role}</div>
+                        
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Email Address</div>
+                                    <div class="info-value">${user.email}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Department</div>
+                                    <div class="info-value">${department}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="info-content">
+                                    <div class="info-label">Phone Number</div>
+                                    <div class="info-value">${phone}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Member Since Box -->
+                        <div class="member-since-box">
+                            <div class="member-since-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="member-since-label">MEMBER SINCE</div>
+                            <div class="member-since-date" id="memberSinceDate">${memberSinceDate}</div>
+                            <div class="member-since-days" id="memberSinceDays">${memberSinceDays}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- RIGHT: Edit Form -->
+                    <div class="edit-form" id="editForm">
+                        <div class="form-header">
+                            <h2><i class="fas fa-user-edit"></i> Edit Profile Information</h2>
+                            <button class="edit-toggle" onclick="toggleEdit()" id="editToggle">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                        </div>
+                        
+                        <div id="successMessage" class="success-message"></div>
+                        <div id="errorMessage" class="error-message"></div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" id="fullName" class="form-control" value="${adminData?.name || ''}" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                                <input type="email" id="email" class="form-control" value="${user.email}" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="role"><i class="fas fa-user-tag"></i> Role</label>
+                                <input type="text" id="role" class="form-control" value="${role}" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department"><i class="fas fa-building"></i> Department</label>
+                                <input type="text" id="department" class="form-control" value="${department}" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" value="${phone}" disabled>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="accountCreated"><i class="fas fa-calendar-alt"></i> Account Created</label>
+                                <input type="text" id="accountCreated" class="form-control" value="${memberSinceDate}" disabled>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="cancel-btn" onclick="cancelEdit()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="button" class="save-btn" onclick="saveProfile()">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </div>
+                        
+                        <!-- Password Change Section -->
+                        <div class="password-section">
+                            <h3><i class="fas fa-key"></i> Change Password</h3>
+                            <p style="color: #666; margin-bottom: 20px;">
+                                For security reasons, password changes require email verification. Click below to receive a password reset link.
+                            </p>
+                            <button class="change-password-btn" onclick="changePassword()">
+                                <i class="fas fa-lock"></i> Request Password Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('profileContent').innerHTML = profileHTML;
+        }
+        
+        // Toggle edit mode
+        window.toggleEdit = function() {
+            const editForm = document.getElementById('editForm');
+            const editToggle = document.getElementById('editToggle');
+            
+            if (!isEditing) {
+                // Enable editing
+                isEditing = true;
+                editForm.classList.add('editing');
+                editToggle.innerHTML = '<i class="fas fa-times"></i> Cancel Edit';
+                editToggle.style.background = '#e74c3c';
+                editToggle.style.color = 'white';
+                editToggle.style.borderColor = '#e74c3c';
+                
+                // Enable editable fields
+                document.getElementById('fullName').disabled = false;
+                document.getElementById('department').disabled = false;
+                document.getElementById('phone').disabled = false;
+                
+                // Focus on first field
+                document.getElementById('fullName').focus();
+                
+            } else {
+                // Cancel editing
+                cancelEdit();
+            }
+        };
+        
+        // Cancel edit
+        window.cancelEdit = function() {
+            isEditing = false;
+            const editForm = document.getElementById('editForm');
+            const editToggle = document.getElementById('editToggle');
+            
+            editForm.classList.remove('editing');
+            editToggle.innerHTML = '<i class="fas fa-edit"></i> Edit Profile';
+            editToggle.style.background = 'none';
+            editToggle.style.color = '#0066a6';
+            editToggle.style.borderColor = '#0066a6';
+            
+            // Disable fields and reset values
+            document.getElementById('fullName').disabled = true;
+            document.getElementById('department').disabled = true;
+            document.getElementById('phone').disabled = true;
+            
+            // Clear messages
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        };
+        
+        // Save profile
+        window.saveProfile = async function() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const department = document.getElementById('department').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            // Get admin document ID
+            let adminDocId = null;
+            const adminsRef = collection(db, "admins");
+            const q = query(adminsRef, where("email", "==", currentUser.email));
+            const querySnapshot = await getDocs(q);
+            
+            if (!querySnapshot.empty) {
+                querySnapshot.forEach((docItem) => {
+                    adminDocId = docItem.id;
+                });
+            }
+            
+            if (!adminDocId) {
+                showError("Admin record not found in database");
+                return;
+            }
+            
+            const updateData = {
+                name: fullName || null,
+                department: department || null,
+                phone: phone || null,
+                updatedAt: new Date().toISOString()
+            };
+            
+            try {
+                const saveButton = document.querySelector('.save-btn');
+                const originalText = saveButton.innerHTML;
+                saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                saveButton.disabled = true;
+                
+                // Update in Firestore
+                await updateDoc(doc(db, "admins", adminDocId), updateData);
+                
+                // Update display
+                const initials = fullName 
+                    ? fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2)
+                    : currentUser.email.charAt(0).toUpperCase();
+                
+                document.getElementById('profileAvatar').textContent = initials;
+                document.getElementById('profileName').textContent = fullName || currentUser.email.split('@')[0];
+                document.getElementById('sidebarAvatar').textContent = initials;
+                
+                // Update info items
+                document.querySelectorAll('.info-item')[1].querySelector('.info-value').textContent = department || 'Not specified';
+                document.querySelectorAll('.info-item')[2].querySelector('.info-value').textContent = phone || 'Not provided';
+                
+                // Show success message
+                showSuccess("Profile updated successfully!");
+                
+                // Reset edit mode
+                setTimeout(() => {
+                    cancelEdit();
+                    saveButton.innerHTML = originalText;
+                    saveButton.disabled = false;
+                }, 1500);
+                
+            } catch (error) {
+                console.error("Error updating profile:", error);
+                showError("Error updating profile: " + error.message);
+                
+                const saveButton = document.querySelector('.save-btn');
+                saveButton.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+                saveButton.disabled = false;
+            }
+        };
+        
+        // Change password
+        window.changePassword = function() {
+            if (confirm("You will be redirected to request a password reset. Continue?")) {
+                // Note: In a real app, you would trigger Firebase password reset email
+                // For now, just show information
+                alert("Password reset feature requires Firebase Authentication setup. Please contact system administrator for password changes.");
+            }
+        };
+        
+        // Show success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Logout function
+        window.logout = async function() {
+            try {
+                await import("./firebase.js").then(module => {
+                    module.signOut(module.auth).then(() => {
+                        window.location.href = "login.html";
+                    });
+                });
+            } catch (error) {
+                alert("Error logging out: " + error.message);
+            }
+        };
+    </script>
+</body>
+</html>
